@@ -150,6 +150,16 @@ Icons are displayed using CSS in the theme. Each icon maps to a mask variable th
 }
 ```
 
+#### Cover Video URL
+
+Adds a "Video from URL" control to the `core/cover` block, in both the block toolbar and the inspector. Authors can paste a direct link to an `.mp4` or `.webm` file (for example from a CDN) instead of picking a file from the Media Library. The URL is saved to the cover's own `url` attribute with `backgroundType: "video"` and no `id`, so the saved markup is standard cover markup. Embed URLs (YouTube, Vimeo) will not play.
+
+```javascript
+import { initCoverVideoUrl } from "@ideasonpurpose/wp-theme-addons";
+
+initCoverVideoUrl();
+```
+
 ### CSS Local Props
 
 Injects block color attributes as CSS custom properties (`--local-text-color`, `--local-bg-color`, `--local-border-color`) so theme styles can use them.
@@ -229,6 +239,7 @@ Import into **editor.js**. Minimal required styles are bundled with the JS:
 import {
   initButtonIconPicker,
   initCarouselBlock,
+  initCoverVideoUrl,
   initCssLocalProps,
   initLinkedGroupBlock,
   initRelatedPostsQueryBlock,
@@ -237,6 +248,7 @@ import {
 initLinkedGroupBlock();
 initRelatedPostsQueryBlock();
 initCarouselBlock();
+initCoverVideoUrl();
 initCssLocalProps();
 initButtonIconPicker([...]);
 ```
