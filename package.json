@@ -31,6 +31,7 @@
       "types": "./index.d.ts",
       "default": "./index.js"
     },
+    "./button-icon-picker.scss": "./editor/Block/Extension/Button/button-icon-picker.scss",
     "./carousel": {
       "types": "./frontend/carousel.d.ts",
       "default": "./frontend/carousel.js"

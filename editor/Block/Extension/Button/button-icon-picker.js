@@ -76,7 +76,8 @@ addFilter(
 );
 
 /**
- * Add icon class to the button wrapper for both save and editor preview
+ * Add icon class to the button wrapper for saved content.
+ * Do not write `--button-icon` here; the PHP render filter injects it at render time.
  */
 addFilter(
   "blocks.getSaveContent.extraProps",
@@ -107,11 +108,26 @@ const buttonIconClass = createHigherOrderComponent(
       if (props.name !== "core/button") {
         return <BlockListBlock {...props} />;
       }
-      const { attributes, className } = props;
+      const { attributes, className, wrapperProps } = props;
       const { buttonIcon } = attributes;
-      const iconClass = buttonIcon ? `iop-button-icon icon-${buttonIcon}` : "";
+      if (!buttonIcon) {
+        return <BlockListBlock {...props} />;
+      }
+      const iconClass = `iop-button-icon icon-${buttonIcon}`;
       const newClassName = [className, iconClass].filter(Boolean).join(" ");
-      return <BlockListBlock {...props} className={newClassName} />;
+      return (
+        <BlockListBlock
+          {...props}
+          className={newClassName}
+          wrapperProps={{
+            ...wrapperProps,
+            style: {
+              ...wrapperProps?.style,
+              "--button-icon": `var(--i-${buttonIcon})`,
+            },
+          }}
+        />
+      );
     };
   },
   "buttonIconClass",

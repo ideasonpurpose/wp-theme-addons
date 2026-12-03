@@ -127,7 +127,7 @@ A carousel inserted from the variation is a `section` with no alignment and no c
 
 #### Button Icons
 
-This extension adds an icon-picker to the `core/button` block. Markup is unchanged, icons are specified by adding classes. Classes are added in the Block Editor as well as the front end, so authors can work with a true representation of the final button.
+This extension adds an icon-picker to the `core/button` block. Saved markup only gains `iop-button-icon icon-{slug}` classes, so existing buttons stay valid. A PHP filter and the editor preview both set `--button-icon: var(--i-{slug})` on the button, so authors see the same button the front end renders.
 
 ```javascript
 import { initButtonIconPicker } from "@ideasonpurpose/wp-theme-addons";
@@ -142,13 +142,40 @@ initButtonIconPicker(
 );
 ```
 
-Icons are displayed using CSS in the theme. Each icon maps to a mask variable the theme defines:
+```php
+new \IdeasOnPurpose\WP\Theme\Addons\Block\Extension\Button\ButtonIcon();
+```
+
+The editor bundle already includes the styles. For the front end, `@use` them in the theme's main stylesheet:
+
+```scss
+@use "@ideasonpurpose/wp-theme-addons/button-icon-picker.scss";
+```
+
+The theme only defines one `--i-{slug}` mask variable per icon, matching the slugs passed to `initButtonIconPicker()`. No per-icon CSS rules are needed:
 
 ```css
-.wp-block-button.iop-button-icon.icon-arrow-right .wp-block-button__link::before {
-  mask-image: var(--i-arrow-right);
+:root {
+  --i-arrow-right: url("../images/svg/arrow-right.svg");
 }
 ```
+
+| Property             | Default | Description                      |
+| -------------------- | ------- | -------------------------------- |
+| `--button-icon`      |         | Set per button, the icon mask    |
+| `--button-icon-size` | `1.2em` | Icon width and height            |
+| `--button-icon-gap`  | `0.5em` | Space between the icon and label |
+
+Buttons aligned right (`has-text-align-right`) put the icon after the label.
+
+##### Migrating existing buttons & removing old styles
+
+Saved buttons need no content changes.
+
+1. Delete any local copy of `button-icon-picker.js` and import `initButtonIconPicker` from this package.
+2. Instantiate `ButtonIcon` in `functions.php`. Existing `iop-button-icon icon-{slug}` buttons render with the new custom property immediately.
+3. `@use` the SCSS above, then delete the theme's per-icon `.icon-{name} ... ::before { mask-image }` rules and its repeated `::before` flex, size, and mask boilerplate. Keep site-specific button chrome (colors, padding, hover) and the `--i-{slug}` variables.
+4. Make sure every saved slug has a matching `--i-{slug}` variable. Theme-specific names, such as `arrow-forward`, keep working as long as the variable exists.
 
 #### Cover Video URL
 
@@ -271,11 +298,13 @@ The package ships untranspiled source: `.js` files contain JSX and import `.scss
 
 ```php
 use IdeasOnPurpose\WP\RelatedPosts;
+use IdeasOnPurpose\WP\Theme\Addons\Block\Extension\Button\ButtonIcon;
 use IdeasOnPurpose\WP\Theme\Addons\Block\Variation\Group\Carousel\Carousel;
 use IdeasOnPurpose\WP\Theme\Addons\Block\Variation\Group\LinkedGroup\LinkedGroup;
 use IdeasOnPurpose\WP\Theme\Addons\Block\Variation\Query\RelatedPostsQuery\RelatedPostsQuery;
 use IdeasOnPurpose\WP\Theme\Addons\CssLocalProps\CssLocalProps;
 
+new ButtonIcon(); // writes --button-icon onto core/button wrappers
 new LinkedGroup();
 new Carousel(); // inlines carousel.css and writes data-* settings
 new RelatedPostsQuery(); // uses RelatedPosts for ranking
