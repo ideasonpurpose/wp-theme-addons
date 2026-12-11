@@ -8,6 +8,7 @@ import {
 import {
   PanelBody,
   RangeControl,
+  SelectControl,
   ToggleControl,
   __experimentalNumberControl as NumberControl,
 } from "@wordpress/components";
@@ -31,6 +32,7 @@ const GROUP_ATTRIBUTES = {
   carouselPause: { type: "boolean", default: DEFAULTS.pause },
   carouselLoop: { type: "boolean", default: DEFAULTS.loop },
   carouselRandom: { type: "number", default: DEFAULTS.random },
+  carouselTransition: { type: "string", default: DEFAULTS.transition },
 };
 
 const icon = (
@@ -129,6 +131,7 @@ export function initCarouselBlock() {
       carouselPause: DEFAULTS.pause,
       carouselLoop: DEFAULTS.loop,
       carouselRandom: DEFAULTS.random,
+      carouselTransition: DEFAULTS.transition,
     },
     innerBlocks: [
       [
@@ -288,6 +291,22 @@ const withCarouselControls = createHigherOrderComponent((BlockEdit) => {
                 label={__("Loop")}
                 checked={attributes.carouselLoop !== false}
                 onChange={(value) => setAttributes({ carouselLoop: value })}
+                __nextHasNoMarginBottom
+              />
+              <SelectControl
+                label={__("Transition")}
+                help={__("How the next slide enters.")}
+                value={attributes.carouselTransition || DEFAULTS.transition}
+                options={[
+                  { label: __("Left"), value: "left" },
+                  { label: __("Right"), value: "right" },
+                  { label: __("Up"), value: "up" },
+                  { label: __("Down"), value: "down" },
+                  { label: __("Fade"), value: "fade" },
+                ]}
+                onChange={(value) =>
+                  setAttributes({ carouselTransition: value })
+                }
                 __nextHasNoMarginBottom
               />
               <NumberControl

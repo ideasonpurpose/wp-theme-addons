@@ -80,6 +80,7 @@
     "embla-carousel": "9.0.0-rc04",
     "embla-carousel-accessibility": "9.0.0-rc04",
     "embla-carousel-autoplay": "9.0.0-rc04",
-    "embla-carousel-class-names": "9.0.0-rc04"
+    "embla-carousel-class-names": "9.0.0-rc04",
+    "embla-carousel-fade": "9.0.0-rc04"
   }
 }

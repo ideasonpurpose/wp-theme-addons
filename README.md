@@ -38,21 +38,24 @@ Viewport and Container are hidden from the inserter. Insert Carousel; it starts 
 
 Settings live on the Carousel variation and are copied to data attributes when PHP renders the block. The saved group markup is unchanged. Omitted attributes use the defaults below.
 
-| Block attribute    | Data attribute  | Default                |
-| ------------------ | --------------- | ---------------------- |
-| `carouselAutoplay` | `data-autoplay` | `true`                 |
-| `carouselDuration` | `data-duration` | `6` (seconds)          |
-| `carouselArrows`   | `data-arrows`   | `true`                 |
-| `carouselDots`     | `data-dots`     | `true`                 |
-| `carouselPause`    | `data-pause`    | `false`                |
-| `carouselLoop`     | `data-loop`     | `true`                 |
-| `carouselRandom`   | `data-random`   | `0` (keep every slide) |
+| Block attribute      | Data attribute    | Default                |
+| -------------------- | ----------------- | ---------------------- |
+| `carouselAutoplay`   | `data-autoplay`   | `true`                 |
+| `carouselDuration`   | `data-duration`   | `6` (seconds)          |
+| `carouselArrows`     | `data-arrows`     | `true`                 |
+| `carouselDots`       | `data-dots`       | `true`                 |
+| `carouselPause`      | `data-pause`      | `false`                |
+| `carouselLoop`       | `data-loop`       | `true`                 |
+| `carouselRandom`     | `data-random`     | `0` (keep every slide) |
+| `carouselTransition` | `data-transition` | `right`                |
+
+`carouselTransition` is `left`, `right`, `up`, `down`, or `fade`. The first four name the side the next slide enters from. `fade` crossfades. A vertical carousel is as tall as its tallest slide.
 
 `carouselRandom` greater than 0 keeps that many slides, chosen in the browser on each visit, and removes the rest before Embla starts. That still varies when the HTML is served from a page cache.
 
 A slide can set its own `slideDuration` (seconds) in the inspector. It is saved as `data-slide-duration` on that block and overrides `carouselDuration` for that slide only.
 
-Arrow clicks and dot clicks both restart the autoplay timer. `carouselPause` adds a pause button that stops and resumes it. The button is off by default; an autoplaying carousel needs it to meet WCAG 2.2.2. It sits on its own, outside the pagination row. Autoplay does not start when `prefers-reduced-motion: reduce` is set, while the pointer is over the carousel, or while the carousel is off screen. Arrow keys move only the carousel that contains the focus, and they leave text fields alone.
+Arrow clicks and dot clicks both restart the autoplay timer. `carouselPause` adds a pause button that stops and resumes it. The button is off by default; an autoplaying carousel needs it to meet WCAG 2.2.2. It sits on its own, outside the pagination row. Autoplay does not start when `prefers-reduced-motion: reduce` is set, while the pointer is over the carousel, or while the carousel is off screen. Arrow keys move only the carousel that contains the focus. Left and right move a horizontal carousel, up and down move a vertical one, and fade uses left and right. They leave text fields alone.
 
 Look is custom properties on `.iop-carousel`. Override these in the theme; the structural selectors can stay alone.
 
