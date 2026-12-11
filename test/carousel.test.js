@@ -52,7 +52,7 @@ function installBrowser(reducedMotion = false) {
   return window;
 }
 
-function box(element, width, height, left) {
+function box(element, width, height, left, top = 0) {
   const read = (value) => (typeof value === "function" ? value : () => value);
   const props = {
     offsetWidth: read(width),
@@ -60,7 +60,7 @@ function box(element, width, height, left) {
     clientWidth: read(width),
     clientHeight: read(height),
     offsetLeft: read(left),
-    offsetTop: () => 0,
+    offsetTop: read(top),
   };
   for (const [name, get] of Object.entries(props)) {
     Object.defineProperty(element, name, { configurable: true, get });
@@ -97,14 +97,18 @@ function carouselFixture(window, labels, data = {}) {
 
   // Embla treats the container's offsetWidth as the viewport. Slides keep
   // their own positions so each one is a snap.
+  const vertical =
+    data["data-transition"] === "up" || data["data-transition"] === "down";
   box(viewport, SLIDE_WIDTH, 200, 0);
   box(container, SLIDE_WIDTH, 200, 0);
   for (const slide of container.children) {
+    const index = () => [...container.children].indexOf(slide);
     box(
       slide,
       SLIDE_WIDTH,
       200,
-      () => [...container.children].indexOf(slide) * SLIDE_WIDTH,
+      vertical ? 0 : () => index() * SLIDE_WIDTH,
+      vertical ? () => index() * 200 : 0,
     );
   }
 
@@ -128,6 +132,7 @@ describe("readCarouselOptions", () => {
       pause: false,
       loop: true,
       random: 0,
+      transition: "right",
     });
   });
 
@@ -140,6 +145,7 @@ describe("readCarouselOptions", () => {
     wrapper.dataset.pause = "true";
     wrapper.dataset.loop = "false";
     wrapper.dataset.random = "3.8";
+    wrapper.dataset.transition = "up";
     assert.deepEqual(readCarouselOptions(wrapper), {
       autoplay: false,
       duration: 4.5,
@@ -148,7 +154,14 @@ describe("readCarouselOptions", () => {
       pause: true,
       loop: false,
       random: 3,
+      transition: "up",
     });
+  });
+
+  it("falls back when the transition is not one of the five", () => {
+    const wrapper = window.document.createElement("section");
+    wrapper.dataset.transition = "spin";
+    assert.equal(readCarouselOptions(wrapper).transition, "right");
   });
 
   it("ignores zero or negative timing", () => {
@@ -398,6 +411,81 @@ describe("initCarousels", () => {
       wrapper.querySelector(".iop-carousel__slide")?.textContent,
       "Only",
     );
+  });
+
+  it("turns the track so the next slide enters from the named side", () => {
+    window = installBrowser();
+    const left = carouselFixture(window, ["One", "Two"], {
+      "data-transition": "left",
+    });
+    const right = carouselFixture(window, ["One", "Two"]);
+    initCarousels(window.document);
+
+    const leftTrack = left.querySelector(".iop-carousel__viewport");
+    assert.equal(leftTrack?.getAttribute("dir"), "rtl");
+    assert.equal(left.classList.contains("is-transition-left"), true);
+    for (const slide of left.querySelectorAll(".iop-carousel__slide")) {
+      assert.equal(slide.getAttribute("dir"), "ltr");
+    }
+
+    const rightTrack = right.querySelector(".iop-carousel__viewport");
+    assert.equal(rightTrack?.getAttribute("dir"), null);
+    assert.equal(right.classList.contains("is-transition-right"), true);
+
+    const down = new window.KeyboardEvent("keydown", {
+      key: "ArrowDown",
+      bubbles: true,
+      cancelable: true,
+    });
+    left.dispatchEvent(down);
+    assert.equal(down.defaultPrevented, false);
+  });
+
+  it("sizes a vertical carousel to the tallest slide", () => {
+    window = installBrowser();
+    const wrapper = carouselFixture(window, ["One", "Two", "Three"], {
+      "data-transition": "down",
+    });
+    initCarousels(window.document);
+    assert.equal(wrapper.classList.contains("is-transition-down"), true);
+    assert.equal(
+      wrapper.style.getPropertyValue("--carousel-slide-height"),
+      "200px",
+    );
+
+    const active = () =>
+      [...wrapper.querySelectorAll(".iop-carousel-dotnav__dot")].findIndex(
+        (dot) => dot.classList.contains("is-active"),
+      );
+    const event = new window.KeyboardEvent("keydown", {
+      key: "ArrowDown",
+      bubbles: true,
+      cancelable: true,
+    });
+    wrapper.dispatchEvent(event);
+    assert.equal(event.defaultPrevented, true);
+    assert.equal(active(), 1);
+
+    const sideways = new window.KeyboardEvent("keydown", {
+      key: "ArrowRight",
+      bubbles: true,
+      cancelable: true,
+    });
+    wrapper.dispatchEvent(sideways);
+    assert.equal(sideways.defaultPrevented, false);
+    assert.equal(active(), 1);
+  });
+
+  it("fades between slides", () => {
+    window = installBrowser();
+    const wrapper = carouselFixture(window, ["One", "Two"], {
+      "data-transition": "fade",
+    });
+    initCarousels(window.document);
+    const slides = [...wrapper.querySelectorAll(".iop-carousel__slide")];
+    assert.equal(wrapper.classList.contains("is-transition-fade"), true);
+    assert.equal(slides[0].style.opacity, "1");
+    assert.equal(slides[1].style.opacity, "0");
   });
 
   it("does not build a second set of controls when called twice", () => {

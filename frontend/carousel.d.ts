@@ -1,3 +1,5 @@
+export type CarouselTransition = "left" | "right" | "up" | "down" | "fade";
+
 export interface CarouselOptions {
   autoplay: boolean;
   duration: number;
@@ -6,6 +8,7 @@ export interface CarouselOptions {
   pause: boolean;
   loop: boolean;
   random: number;
+  transition: CarouselTransition;
 }
 
 export function initCarousels(root?: ParentNode): void;

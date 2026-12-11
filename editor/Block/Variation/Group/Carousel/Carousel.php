@@ -77,6 +77,14 @@ class Carousel
             }
         }
 
+        if (
+            isset($attrs['carouselTransition']) &&
+            is_string($attrs['carouselTransition']) &&
+            in_array($attrs['carouselTransition'], ['left', 'right', 'up', 'down', 'fade'], true)
+        ) {
+            $tags->set_attribute('data-transition', $attrs['carouselTransition']);
+        }
+
         return $tags->get_updated_html();
     }
 

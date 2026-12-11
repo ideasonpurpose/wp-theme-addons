@@ -73,6 +73,27 @@ body:not(.wp-admin, .block-editor-iframe__body) .wp-block-group.iop-carousel .io
   min-width: 0;
 }
 
+body:not(.wp-admin, .block-editor-iframe__body) .wp-block-group.iop-carousel:is(.is-transition-up, .is-transition-down) .iop-carousel__viewport,
+body:not(.wp-admin, .block-editor-iframe__body) .wp-block-group.iop-carousel:is(.is-transition-up, .is-transition-down) .iop-carousel__container {
+  height: var(--carousel-slide-height, auto);
+}
+
+body:not(.wp-admin, .block-editor-iframe__body) .wp-block-group.iop-carousel:is(.is-transition-up, .is-transition-down) .iop-carousel__container {
+  flex-direction: column;
+  touch-action: pan-x pinch-zoom;
+}
+
+body:not(.wp-admin, .block-editor-iframe__body) .wp-block-group.iop-carousel:is(.is-transition-up, .is-transition-down) .iop-carousel__container > * {
+  min-height: 0;
+}
+
+/* Up mirrors the vertical track so the next slide enters from above.
+   Slides are counter-scaled so their content stays upright. */
+body:not(.wp-admin, .block-editor-iframe__body) .wp-block-group.iop-carousel.is-transition-up .iop-carousel__viewport,
+body:not(.wp-admin, .block-editor-iframe__body) .wp-block-group.iop-carousel.is-transition-up .iop-carousel__slide {
+  transform: scaleY(-1);
+}
+
 .iop-carousel button.iop-carousel-arrow,
 .iop-carousel button.iop-carousel-pause,
 .iop-carousel button.iop-carousel-dotnav__dot {
@@ -113,6 +134,30 @@ body:not(.wp-admin, .block-editor-iframe__body) .wp-block-group.iop-carousel .io
 
 .iop-carousel button.iop-carousel-arrow--next {
   right: var(--carousel-arrow-offset);
+}
+
+.iop-carousel.is-transition-down button.iop-carousel-arrow--prev,
+.iop-carousel.is-transition-up button.iop-carousel-arrow--next {
+  top: var(--carousel-arrow-offset);
+  right: auto;
+  bottom: auto;
+  left: 50%;
+}
+
+.iop-carousel.is-transition-down button.iop-carousel-arrow--next,
+.iop-carousel.is-transition-up button.iop-carousel-arrow--prev {
+  top: auto;
+  right: auto;
+  bottom: var(--carousel-arrow-offset);
+  left: 50%;
+}
+
+.iop-carousel.is-transition-down button.iop-carousel-arrow {
+  transform: rotate(90deg) translateX(-50%);
+}
+
+.iop-carousel.is-transition-up button.iop-carousel-arrow {
+  transform: rotate(-90deg) translateX(-50%);
 }
 
 .iop-carousel button.iop-carousel-arrow::before,
