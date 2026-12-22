@@ -1,0 +1,14 @@
+/* !important beats core's featured-image catch-all z-index rules. */
+.wp-block-cover.iop-overlay-as-backdrop {
+  isolation: isolate;
+}
+
+.wp-block-cover.iop-overlay-as-backdrop > .wp-block-cover__background,
+.wp-block-cover.iop-overlay-as-backdrop > .wp-block-cover__gradient-background {
+  z-index: -2 !important;
+}
+
+.wp-block-cover.iop-overlay-as-backdrop > .wp-block-cover__image-background,
+.wp-block-cover.iop-overlay-as-backdrop > .wp-block-cover__video-background {
+  z-index: -1 !important;
+}

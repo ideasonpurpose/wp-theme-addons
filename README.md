@@ -187,6 +187,20 @@ import { initCoverVideoUrl } from "@ideasonpurpose/wp-theme-addons";
 initCoverVideoUrl();
 ```
 
+#### Cover Overlay as Backdrop
+
+Adds an "Overlay as backdrop" toggle to the `core/cover` block's Overlay controls. When enabled, the block saves `overlayAsBackdrop: true` and adds the `iop-overlay-as-backdrop` class to the cover wrapper in the editor preview and saved markup. The matching CSS is bundled with the editor script and inlined on the front end by `CoverOverlayAsBackdrop`.
+
+```javascript
+import { initCoverOverlayAsBackdrop } from "@ideasonpurpose/wp-theme-addons";
+
+initCoverOverlayAsBackdrop();
+```
+
+```php
+new \IdeasOnPurpose\WP\Theme\Addons\Block\Extension\Cover\CoverOverlayAsBackdrop();
+```
+
 ### CSS Local Props
 
 Injects block color attributes as CSS custom properties (`--local-text-color`, `--local-bg-color`, `--local-border-color`) so theme styles can use them.
@@ -266,6 +280,7 @@ Import into **editor.js**. Minimal required styles are bundled with the JS:
 import {
   initButtonIconPicker,
   initCarouselBlock,
+  initCoverOverlayAsBackdrop,
   initCoverVideoUrl,
   initCssLocalProps,
   initLinkedGroupBlock,
@@ -275,6 +290,7 @@ import {
 initLinkedGroupBlock();
 initRelatedPostsQueryBlock();
 initCarouselBlock();
+initCoverOverlayAsBackdrop();
 initCoverVideoUrl();
 initCssLocalProps();
 initButtonIconPicker([...]);
@@ -299,12 +315,14 @@ The package ships untranspiled source: `.js` files contain JSX and import `.scss
 ```php
 use IdeasOnPurpose\WP\RelatedPosts;
 use IdeasOnPurpose\WP\Theme\Addons\Block\Extension\Button\ButtonIcon;
+use IdeasOnPurpose\WP\Theme\Addons\Block\Extension\Cover\CoverOverlayAsBackdrop;
 use IdeasOnPurpose\WP\Theme\Addons\Block\Variation\Group\Carousel\Carousel;
 use IdeasOnPurpose\WP\Theme\Addons\Block\Variation\Group\LinkedGroup\LinkedGroup;
 use IdeasOnPurpose\WP\Theme\Addons\Block\Variation\Query\RelatedPostsQuery\RelatedPostsQuery;
 use IdeasOnPurpose\WP\Theme\Addons\CssLocalProps\CssLocalProps;
 
 new ButtonIcon(); // writes --button-icon onto core/button wrappers
+new CoverOverlayAsBackdrop(); // inlines cover-overlay-as-backdrop.css
 new LinkedGroup();
 new Carousel(); // inlines carousel.css and writes data-* settings
 new RelatedPostsQuery(); // uses RelatedPosts for ranking
