@@ -6,10 +6,10 @@ import {
   registerBlockVariation,
 } from "@wordpress/blocks";
 import {
+  __experimentalNumberControl as NumberControl,
   PanelBody,
   RangeControl,
   ToggleControl,
-  __experimentalNumberControl as NumberControl,
 } from "@wordpress/components";
 import { createHigherOrderComponent } from "@wordpress/compose";
 import { useSelect } from "@wordpress/data";
@@ -136,7 +136,6 @@ export function initCarouselBlock() {
         {
           className: "iop-carousel__viewport",
           namespace: VIEWPORT,
-          style: groupMargin,
         },
         [
           [
